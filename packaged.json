@@ -1,0 +1,83 @@
+[
+  {
+    "id": "food-delivery",
+    "name": "Food Delivery App (UberEats)",
+    "price": 95000,
+    "description": "Complete food delivery ecosystem with customer app, restaurant dashboard, driver app, and order management system.",
+    "features": [
+      "Customer mobile app (iOS & Android)",
+      "Restaurant dashboard web app",
+      "Delivery driver mobile app",
+      "Real-time order tracking", 
+      "Menu management system",
+      "Online payment integration",
+      "Order management & dispatch",
+      "Rating & review system",
+      "Delivery fee calculation",
+      "Restaurant onboarding system",
+      "Push notifications for order updates",
+      "Analytics & reporting dashboard"
+    ],
+    "timeline": "5-6 months"
+  },
+  {
+    "id": "dating-app",
+    "name": "Dating App (Tinder)",
+    "price": 60000,
+    "description": "Modern dating platform with swipe functionality, matching algorithm, chat system, and premium features.",
+    "features": [
+      "Mobile app (iOS & Android)",
+      "Swipe-based matching system",
+      "Advanced matching algorithm",
+      "Real-time chat messaging",
+      "Photo upload & verification",
+      "Location-based discovery",
+      "Premium subscription features",
+      "Profile customization",
+      "Safety & reporting features",
+      "Push notifications",
+      "Age & distance filters"
+    ],
+    "timeline": "3-4 months"
+  },
+  {
+    "id": "e-commerce",
+    "name": "E-Commerce App (Takealot)",
+    "price": 80000,
+    "description": "Full-featured online shopping platform with product catalog, shopping cart, payments, and order management.",
+    "features": [
+      "Mobile app (iOS & Android)",
+      "Web-based admin dashboard",
+      "Product catalog management",
+      "Shopping cart & checkout",
+      "Multiple payment methods",
+      "Order tracking system",
+      "Inventory management",
+      "Customer reviews & ratings",
+      "Search & filter functionality",
+      "Delivery tracking integration"
+    ],
+    "timeline": "4-5 months"
+  },
+  {
+    "id": "booking-platform",
+    "name": "Booking Platform",
+    "price": 90000,
+    "description": "Complete booking platform for accommodations, experiences, or services with host and guest management.",
+    "features": [
+      "Mobile app (iOS & Android)",
+      "Web dashboard for hosts",
+      "Property/service listings",
+      "Advanced search & filters",
+      "Booking & reservation system",
+      "Calendar availability management",
+      "Payment processing & escrow",
+      "Review & rating system",
+      "Messaging between users",
+      "Photo galleries & virtual tours",
+      "Pricing & availability tools",
+      "Commission & payout system"
+    ],
+    "timeline": "5-6 months"
+  }
+]
