@@ -18,7 +18,7 @@
       "Push notifications for order updates",
       "Analytics & reporting dashboard"
     ],
-    "timeline": "5-6 months"
+    "timeline": "3-4 months"
   },
   {
     "id": "dating-app",
@@ -38,7 +38,7 @@
       "Push notifications",
       "Age & distance filters"
     ],
-    "timeline": "3-4 months"
+    "timeline": "2-3 months"
   },
   {
     "id": "e-commerce",
@@ -57,7 +57,7 @@
       "Search & filter functionality",
       "Delivery tracking integration"
     ],
-    "timeline": "4-5 months"
+    "timeline": "3-4 months"
   },
   {
     "id": "booking-platform",
@@ -78,6 +78,6 @@
       "Pricing & availability tools",
       "Commission & payout system"
     ],
-    "timeline": "5-6 months"
+    "timeline": "2-3 months"
   }
 ]
