@@ -1,26 +1,16 @@
 [
   {
-    "category": "🎯 Project Planning & Discovery",
+    "category": "Project Planning & Discovery",
     "services": [
       {
-        "name": "Project Planning & Consultation",
+        "name": "System Design & Planning",
         "price": 500,
         "description": "We'll sit down with you to understand your vision and map out exactly what your app or website needs to do."
-      },
-      {
-        "name": "System Design & Planning",
-        "price": 0,
-        "description": "Creating a detailed plan of how all the parts of your app will work together smoothly. (Included in project planning)"
-      },
-      {
-        "name": "Database & Data Planning",
-        "price": 0,
-        "description": "Designing how your app will store and organize information efficiently and securely. (Included in project planning)"
       }
     ]
   },
   {
-    "category": "🎨 Design & User Experience",
+    "category": "Frontend Development",
     "services": [
       {
         "name": "Static Website",
@@ -28,64 +18,39 @@
         "description": "Building a website that looks great and works perfectly on phones, tablets, and computers. This is ideal for informational sites without complex features."
       },
       {
-        "name": "Interactive Web Application",
+        "name": "Interactive Web App",
         "price": 15000,
         "description": "Creating a dynamic web app where users can interact, submit forms, and get real-time updates. This is perfect for more complex websites that need user engagement."
       },
       {
+        "name": "Admin Dashboard Panel",
+        "price": 20000,
+        "description": "Building the server-side features that power your admin panel for managing users and content. This offers tools to help you manage your app such as user management, content moderation, and analytics."
+      },
+      {
         "name": "Mobile App for iPhone & Android",
-        "price": 30000,
+        "price": 35000,
         "description": "Building a mobile app that works on both iPhones and Android phones from a single codebase. Great for reaching users on their mobile devices."
       }
     ]
   },
   {
-    "category": "⚙️ Core Development & Features",
+    "category": "Backend Development",
     "services": [
       {
-        "name": "Server & Data Management",
-        "price": 20000,
+        "name": "Server/less & Data Management",
+        "price": 25000,
         "description": "Building the behind-the-scenes system that powers your mobile app or web app and handles all user data securely. This includes managing servers, databases, and APIs."
-      },
-      {
-        "name": "User Accounts & Login System",
-        "price": 5000,
-        "description": "Setting up secure user registration, login, and managing what different users can access."
-      },
-      {
-        "name": "Database Setup",
-        "price": 0,
-        "description": "Setting up secure storage for all your app's information with easy ways to find and update data. (Included in Server & Data Management)"
-      },
-      {
-        "name": "File Upload & Storage",
-        "price": 8000,
-        "description": "Allowing users to upload photos, documents, or files and storing them safely in the cloud."
-      },
-      {
-        "name": "Admin Dashboard Backend",
-        "price": 20000,
-        "description": "Building the server-side features that power your admin panel for managing users and content. This offers tools to help you manage your app such as user management, content moderation, and analytics."
-      },
-      {
-        "name": "Background Tasks & Automation",
-        "price": 5000,
-        "description": "Setting up automated tasks like sending emails, processing orders, or generating reports."
       }
     ]
   },
   {
-    "category": "🔌 Payments & Integrations",
+    "category": "Integrations & Third-Party Services",
     "services": [
       {
-        "name": "Payment Processing",
-        "price": 15000,
+        "name": "Payment Gateway Integration",
+        "price": 8000,
         "description": "Connecting your app to payment systems so customers can pay you safely online. Includes full payment gateway setup and integration."
-      },
-      {
-        "name": "Payment Gateway Setup",
-        "price": 0,
-        "description": "Connecting your app to secure payment processors so customers can pay with cards or digital wallets. (Included in Payment Processing)"
       },
       {
         "name": "Website Analytics Setup",
@@ -93,74 +58,24 @@
         "description": "Adding tracking to see how visitors use your site and what features are most popular."
       },
       {
-        "name": "SMS & WhatsApp Messaging",
-        "price": 500,
-        "description": "Setting up automated text messages and WhatsApp notifications for your users."
-      },
-      {
         "name": "Push & Email Notifications",
         "price": 5000,
         "description": "Sending automatic notifications to users' phones and email when important things happen."
-      },
-      {
-        "name": "Business Tool Integration",
-        "price": 10000,
-        "description": "Connecting your app to business tools like customer management systems or accounting software."
       }
     ]
   },
   {
-    "category": "☁️ Hosting & Infrastructure",
+    "category": "Hosting & Infrastructure (Paid by you to 3rd Parties monthly/annually)",
     "services": [
       {
-        "name": "Cloud Infrastructure Setup",
-        "price": 8000,
+        "name": "Cloud Infrastructure",
+        "price": 5000,
         "description": "Setting up your app on reliable cloud servers that can grow with your business needs. Includes automated deployment and app packaging."
-      },
-      {
-        "name": "Automated Deployment System",
-        "price": 0,
-        "description": "Creating a system that automatically updates your live app whenever you make changes to the code. (Included in Cloud Infrastructure Setup)"
-      },
-      {
-        "name": "App Packaging & Scaling",
-        "price": 0,
-        "description": "Packaging your app so it can easily handle more users as your business grows. (Included in Cloud Infrastructure Setup)"
       },
       {
         "name": "Monitoring & Error Tracking",
         "price": 5000,
         "description": "Setting up systems to watch your app's performance and alert you if anything goes wrong."
-      }
-    ]
-  },
-  {
-    "category": "🚀 Launch & Go-Live",
-    "services": [
-      {
-        "name": "Domain Name & Security Setup",
-        "price": 500,
-        "description": "Getting your website address (like yourcompany.com) and making it secure with SSL certificates."
-      },
-      {
-        "name": "Website Hosting & Launch",
-        "price": 0,
-        "description": "Putting your app online so people around the world can access it reliably."
-      },
-      {
-        "name": "Database Hosting",
-        "price": 0,
-        "description": "Setting up secure, fast storage for your app's data that can handle real users."
-      },
-      {
-        "name": "App Store Deployment",
-        "price": 3000,
-        "description": "Publishing your mobile app to the Apple App Store and Google Play Store, including app store optimization and compliance setup."
-      },
-      {
-        "name": "Email System Setup",
-        "price": 500,
-        "description": "Setting up professional email sending for notifications, receipts, and user communication."
       },
       {
         "name": "Backup & Data Protection",
@@ -170,13 +85,28 @@
     ]
   },
   {
-    "category": "🔧 Ongoing Support & Maintenance",
+    "category": "Launch & Go-Live (fees paid by you to 3rd Parties)",
     "services": [
       {
-        "name": "Speed & Performance Optimization",
-        "price": 2000,
-        "description": "Making your app faster and more efficient so users have a better experience."
+        "name": "Domain Name & Security Setup",
+        "price": 500,
+        "description": "Getting your website address (like yourcompany.com) and making it secure with SSL certificates."
       },
+      {
+        "name": "iOS AppStore (yearly)",
+        "price": 2000,
+        "description": "Submitting your mobile app to the Apple App Store and Google Play Store, including all necessary configurations and compliance checks."
+      },
+      {
+        "name": "Google Play Store (one-time fee)",
+        "price": 500,
+        "description": "Submitting your mobile app to the Google Play Store, including all necessary configurations and compliance checks."
+      }
+    ]
+  },
+  {
+    "category": "Ongoing Support & Maintenance",
+    "services": [
       {
         "name": "24/7 Monitoring & Support",
         "price": 3000,

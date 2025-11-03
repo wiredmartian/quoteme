@@ -22,13 +22,28 @@ type Category struct {
 	Services []Service
 }
 
+type Package struct {
+	ID               string   `json:"id"`
+	Name             string   `json:"name"`
+	Price            int      `json:"price"`
+	Description      string   `json:"description"`
+	Features         []string `json:"features"`
+	Timeline         string   `json:"timeline"`
+	IncludedServices []string `json:"included_services"`
+}
+
 var categories []Category
+var packages []Package
 var serviceMap map[string]Service
 
 func main() {
-	// Load once
+	// Load services
 	data, _ := os.ReadFile("services.json")
 	json.Unmarshal(data, &categories)
+
+	// Load packages
+	packageData, _ := os.ReadFile("packaged.json")
+	json.Unmarshal(packageData, &packages)
 
 	serviceMap = make(map[string]Service)
 	for _, category := range categories {
@@ -38,34 +53,26 @@ func main() {
 	}
 
 	http.HandleFunc("/", estimatePage)
+	http.HandleFunc("/packages", packagesPage)
 	http.HandleFunc("/update", updateTotal)
 	http.HandleFunc("/quote", getQuote)
+	http.HandleFunc("/package-quote", getPackageQuote)
 	http.ListenAndServe(":8080", nil)
 }
 
+// estimatePage renders the main estimate page
 func estimatePage(w http.ResponseWriter, r *http.Request) {
-	tmpl := template.Must(template.ParseFiles("templates/index.html"))
+	tmpl := compileTemplate("index.html")
 	tmpl.Execute(w, categories)
 }
 
-func updateTotal(w http.ResponseWriter, r *http.Request) {
-	r.ParseForm()
-	total := 0
-	for serviceName := range r.Form {
-		if service, exists := serviceMap[serviceName]; exists {
-			total += service.Price
-		}
-	}
-	// Format as currency with commas and 2 decimal places
-	formattedTotal := formatCurrency(total)
-	w.Write([]byte("R" + formattedTotal))
+// packagesPage renders the packages selection page
+func packagesPage(w http.ResponseWriter, r *http.Request) {
+	tmpl := compileTemplate("packages.html")
+	tmpl.Execute(w, packages)
 }
 
-func formatCurrency(amount int) string {
-	p := message.NewPrinter(language.English)
-	return p.Sprintf("%.2f", float64(amount))
-}
-
+// getQuote generates a quote based on selected services
 func getQuote(w http.ResponseWriter, r *http.Request) {
 	r.ParseForm()
 	var selectedServices []Service
@@ -75,13 +82,56 @@ func getQuote(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
-	// Create template with custom functions
+	tmpl := compileTemplate("quote.html")
+	tmpl.Execute(w, selectedServices)
+}
+
+// getPackageQuote generates a quote based on selected package
+func getPackageQuote(w http.ResponseWriter, r *http.Request) {
+	r.ParseForm()
+	packageID := r.FormValue("package")
+
+	var selectedPackage Package
+	for _, pkg := range packages {
+		if pkg.ID == packageID {
+			selectedPackage = pkg
+			break
+		}
+	}
+
+	tmpl := template.Must(template.New("package-quote.html").Funcs(*addTemplateFuncs()).ParseFiles("templates/package-quote.html"))
+	tmpl.Execute(w, selectedPackage)
+}
+
+// Utilty functions
+
+func updateTotal(w http.ResponseWriter, r *http.Request) {
+	r.ParseForm()
+	total := 0
+	for serviceName := range r.Form {
+		if service, exists := serviceMap[serviceName]; exists {
+			total += service.Price
+		}
+	}
+	formattedTotal := formatCurrency(total)
+	w.Write([]byte("R" + formattedTotal))
+}
+
+func formatCurrency(amount int) string {
+	p := message.NewPrinter(language.English)
+	return p.Sprintf("%.2f", float64(amount))
+}
+
+func addTemplateFuncs() *template.FuncMap {
 	funcMap := template.FuncMap{
 		"add": func(a, b int) int {
 			return a + b
 		},
+		"formatCurrency": formatCurrency,
 	}
+	return &funcMap
+}
 
-	tmpl := template.Must(template.New("quote.html").Funcs(funcMap).ParseFiles("templates/quote.html"))
-	tmpl.Execute(w, selectedServices)
+func compileTemplate(tmpl string) *template.Template {
+	return template.Must(template.New(tmpl).Funcs(*addTemplateFuncs()).ParseFiles("templates/" + tmpl))
 }

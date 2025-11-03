@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Package Quote - {{.Name}} - WiredMartians</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        @media print {
+            body { font-size: 12px; }
+            .no-print { display: none; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div class="max-w-4xl mx-auto p-8 bg-white min-h-screen">
+        <!-- Header -->
+        <header class="border-b-2 border-blue-600 pb-6 mb-8">
+            <div class="flex justify-between items-start">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-900">WiredMartians</h1>
+                    <p class="text-gray-600 mt-1">Professional App Development</p>
+                    <p class="text-sm text-gray-500 mt-2">Email: solomzi.jikani@gmail.com | Phone: +27 (0) 82 450 3880</p>
+                </div>
+                <div class="text-right">
+                    <p class="text-2xl font-bold text-blue-600">QUOTE #{{printf "%06d" 1001}}</p>
+                    <p class="text-sm text-gray-500">Date: {{.Timeline}}</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Package Details -->
+        <section class="mb-8">
+            <div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg p-6 mb-6">
+                <h2 class="text-2xl font-bold text-gray-900 mb-2">{{.Name}}</h2>
+                <p class="text-gray-700 leading-relaxed">{{.Description}}</p>
+                <div class="mt-4 flex items-center justify-between">
+                    <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">
+                        Estimated Timeline: {{.Timeline}}
+                    </span>
+                    <span class="text-3xl font-bold text-blue-600">R{{formatCurrency .Price}}</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Included -->
+        <section class="mb-8">
+            <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center">
+                <span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
+                Features Included
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {{range .Features}}
+                <div class="flex items-start bg-green-50 rounded-lg p-3">
+                    <span class="text-green-600 mr-3 mt-0.5 font-bold">✓</span>
+                    <span class="text-gray-700 text-sm">{{.}}</span>
+                </div>
+                {{end}}
+            </div>
+        </section>
+
+        <!-- Services Breakdown -->
+        <section class="mb-8">
+            <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center">
+                <span class="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+                Service Breakdown
+            </h3>
+            <div class="bg-gray-50 rounded-lg overflow-hidden">
+                <table class="w-full">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="text-left py-3 px-4 font-semibold text-gray-900">Service</th>
+                            <th class="text-right py-3 px-4 font-semibold text-gray-900">Included</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{range .IncludedServices}}
+                        <tr class="border-t border-gray-200">
+                            <td class="py-3 px-4 text-gray-700">{{.}}</td>
+                            <td class="py-3 px-4 text-right">
+                                <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs font-medium">✓ Included</span>
+                            </td>
+                        </tr>
+                        {{end}}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Total Section -->
+        <section class="mb-8">
+            <div class="bg-gradient-to-r from-gray-50 to-gray-100 rounded-lg p-6">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-900">Package Total</h3>
+                        <p class="text-gray-600 text-sm">All features and services included</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-3xl font-bold text-blue-600">R{{ formatCurrency .Price}}</p>
+                        <p class="text-sm text-gray-500">*Estimate - final pricing may vary</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Terms and Conditions -->
+        <section class="mb-8 text-sm text-gray-600">
+            <h3 class="text-lg font-bold text-gray-900 mb-3">Terms & Conditions</h3>
+            <div class="space-y-2 leading-relaxed">
+                <p><strong>1. Quote Validity:</strong> This quote is valid for 30 days from the date of issue.</p>
+                <p><strong>2. Payment Terms:</strong> 50% deposit required to commence work, balance due upon completion.</p>
+                <p><strong>3. Timeline:</strong> Estimated timeline is {{.Timeline}} from project commencement, subject to client feedback cycles.</p>
+                <p><strong>4. Scope:</strong> This package includes all listed features. Additional customizations may incur extra costs.</p>
+            </div>
+        </section>
+
+        <!-- Action Buttons -->
+        <section class="flex flex-col sm:flex-row gap-4 no-print">
+            <button onclick="window.print()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors">
+                📄 Download/Print Quote
+            </button>
+            <a href="/packages" class="flex-1 bg-gray-600 hover:bg-gray-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors text-center">
+                ← Back to Packages
+            </a>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-12 pt-6 border-t border-gray-200">
+            <div class="text-center text-gray-500">
+                <p class="font-medium">Made with ❤️ by WiredMartians</p>
+                <p class="text-sm mt-1">Transforming ideas into digital reality</p>
+                <p class="text-xs mt-2">This is an automated quote. For questions, contact us at hello@wiredmartians.com</p>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
