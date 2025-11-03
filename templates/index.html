@@ -46,8 +46,15 @@
   <div class="max-w-6xl mx-auto p-6">
     <!-- Header -->
     <div class="text-center mb-10">
-      <h1 class="text-4xl font-bold text-gray-900 mb-2">Professional Development Services</h1>
-      <p class="text-lg text-gray-600 mb-4">Custom Software Solutions & Digital Transformation</p>
+      <h1 class="text-2xl font-bold text-gray-900 mb-2">Software Development Services Estimate</h1>
+      <p class="text-lg text-gray-600 mb-4">Custom Software Solutions</p>
+      
+      <!-- Navigation Pills -->
+      <div class="flex justify-center space-x-4 mb-6">
+        <a href="/" class="bg-blue-600 text-white px-6 py-2 rounded-full font-medium">Custom Services</a>
+        <a href="/packages" class="bg-gray-200 text-gray-700 hover:bg-gray-300 px-6 py-2 rounded-full font-medium transition-colors">Pre-Built Packages</a>
+      </div>
+      
       <div class="max-w-3xl mx-auto bg-blue-50 border border-blue-200 rounded-lg p-4">
         <p class="text-sm text-blue-800">
           <span class="font-semibold">Pricing Estimate:</span> The prices shown are indicative estimates based on
@@ -65,7 +72,7 @@
           {{range .}}
           <div class="mb-8">
             <div class="category-header rounded-lg p-4 mb-4 border border-gray-200">
-              <h2 class="text-2xl font-bold text-gray-800 flex items-center">
+              <h2 class="font-bold text-gray-800 flex items-center">
                 {{.Category}}
               </h2>
             </div>
@@ -78,7 +85,7 @@
                     class="mr-4 mt-1 w-5 h-5 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500">
                   <div class="flex-1">
                     <div class="flex justify-between items-start mb-2">
-                      <h3 class="font-semibold text-gray-900 text-lg">{{.Name}}</h3>
+                      <h4 class="font-semibold text-gray-900 text-lg">{{.Name}}</h4>
                       <span class="text-xl font-bold text-blue-600">R<span
                           class="format-currency">{{.Price}}</span></span>
                     </div>
