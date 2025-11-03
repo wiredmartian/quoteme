@@ -68,7 +68,7 @@ func estimatePage(w http.ResponseWriter, r *http.Request) {
 
 // packagesPage renders the packages selection page
 func packagesPage(w http.ResponseWriter, r *http.Request) {
-	tmpl := template.Must(template.ParseFiles("templates/packages.html"))
+	tmpl := template.Must(template.New("packages.html").Funcs(*addTemplateFuncs()).ParseFiles("templates/packages.html"))
 	tmpl.Execute(w, packages)
 }
 
