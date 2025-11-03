@@ -62,13 +62,13 @@ func main() {
 
 // estimatePage renders the main estimate page
 func estimatePage(w http.ResponseWriter, r *http.Request) {
-	tmpl := template.Must(template.ParseFiles("templates/index.html"))
+	tmpl := compileTemplate("index.html")
 	tmpl.Execute(w, categories)
 }
 
 // packagesPage renders the packages selection page
 func packagesPage(w http.ResponseWriter, r *http.Request) {
-	tmpl := template.Must(template.New("packages.html").Funcs(*addTemplateFuncs()).ParseFiles("templates/packages.html"))
+	tmpl := compileTemplate("packages.html")
 	tmpl.Execute(w, packages)
 }
 
@@ -82,7 +82,7 @@ func getQuote(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
-	tmpl := template.Must(template.New("quote.html").Funcs(*addTemplateFuncs()).ParseFiles("templates/quote.html"))
+	tmpl := compileTemplate("quote.html")
 	tmpl.Execute(w, selectedServices)
 }
 
@@ -130,4 +130,8 @@ func addTemplateFuncs() *template.FuncMap {
 		"formatCurrency": formatCurrency,
 	}
 	return &funcMap
+}
+
+func compileTemplate(tmpl string) *template.Template {
+	return template.Must(template.New(tmpl).Funcs(*addTemplateFuncs()).ParseFiles("templates/" + tmpl))
 }
