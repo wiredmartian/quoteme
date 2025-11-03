@@ -115,7 +115,7 @@
                     <div class="mb-4">
                         <h3 class="text-xl font-bold text-gray-900 mb-2">{{.Name}}</h3>
                         <div class="flex items-center justify-between mb-3">
-                            <span class="text-3xl font-bold text-blue-600">R{{.Price}}</span>
+                            <span class="text-3xl font-bold text-blue-600">R{{ formatCurrency .Price}}</span>
                             <span
                                 class="bg-blue-100 text-blue-800 text-sm px-3 py-1 rounded-full font-medium">{{.Timeline}}</span>
                         </div>
