@@ -137,42 +137,5 @@
             </div>
         </footer>
     </div>
-
-    <script>
-        function acceptQuote() {
-            // Collect form data
-            const formData = new FormData();
-            const inputs = document.querySelectorAll('input, textarea');
-            let isValid = true;
-            
-            inputs.forEach(input => {
-                if (input.required && !input.value.trim()) {
-                    input.classList.add('border-red-500');
-                    isValid = false;
-                } else {
-                    input.classList.remove('border-red-500');
-                    formData.append(input.type === 'email' ? 'email' : input.type === 'tel' ? 'phone' : 'name', input.value);
-                }
-            });
-            
-            if (!isValid) {
-                alert('Please fill in all required fields (marked with *)');
-                return;
-            }
-            
-            // Show success message
-            alert('Thank you for your interest! We will contact you within 24 hours to discuss your project in detail.');
-            
-            // Optional: Send data to server
-            // fetch('/accept-quote', { method: 'POST', body: formData });
-        }
-
-        // Auto-fill current date
-        document.addEventListener('DOMContentLoaded', function() {
-            const dateElements = document.querySelectorAll('[data-current-date]');
-            const currentDate = new Date().toLocaleDateString('en-ZA');
-            dateElements.forEach(el => el.textContent = currentDate);
-        });
-    </script>
 </body>
 </html>
